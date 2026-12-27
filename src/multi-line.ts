@@ -65,6 +65,9 @@ function makeHyperMap(ctx: CanvasRenderingContext2D, avgSize: number): Map<strin
 }
 
 function measureText(ctx: CanvasRenderingContext2D, text: string, fontStyle: string, hyperMode: boolean): number {
+    // Empty lines have no characters to contribute to the average width.
+    if (text.length === 0) return 0;
+
     const current = metrics.get(fontStyle);
 
     if (hyperMode && current !== undefined && current.count > 20_000) {

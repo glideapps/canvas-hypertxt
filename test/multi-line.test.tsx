@@ -147,6 +147,17 @@ describe("multi-line-layout", () => {
         ]);
     });
 
+    test("blank lines do not prevent wrapping at a narrower width", () => {
+        const ctx = document.createElement("canvas").getContext("2d");
+        if (ctx === null) {
+            throw new Error("Missing canvas context");
+        }
+
+        const text = "first line\n\nsecond line";
+        expect(splitMultilineText(ctx, text, "12px bold", 200, false)).toEqual(["first line", "", "second line"]);
+        expect(splitMultilineText(ctx, text, "12px bold", 65, false)).toEqual(["first", "line", "", "second", "line"]);
+    });
+
     test("hyperwrap", () => {
         render(<canvas data-testid="canvas" />);
 
